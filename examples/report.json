@@ -1,0 +1,180 @@
+{
+  "schema_version": 1,
+  "reference_context": {
+    "design_id": "synthetic-demo",
+    "technology": "example-cells",
+    "flow_stage": "post-route",
+    "constraints_id": "example-constraints-v1",
+    "toolchain_id": "example-tools-v1"
+  },
+  "required_corners": [
+    "TT",
+    "SS",
+    "FF"
+  ],
+  "runs": [
+    {
+      "run_id": "conservative",
+      "status": "PASS",
+      "period_ps": "5200",
+      "declared_clock_mhz": "192.307692",
+      "corners": {
+        "TT": {
+          "setup_ps": "84",
+          "hold_ps": "22"
+        },
+        "SS": {
+          "setup_ps": "51",
+          "hold_ps": "18"
+        },
+        "FF": {
+          "setup_ps": "101",
+          "hold_ps": "9"
+        }
+      },
+      "routing_drc": 0,
+      "missing": [],
+      "mismatch": [],
+      "violations": [],
+      "zero_margin": []
+    },
+    {
+      "run_id": "hold-violation",
+      "status": "FAIL",
+      "period_ps": "5000",
+      "declared_clock_mhz": "200.000000",
+      "corners": {
+        "TT": {
+          "setup_ps": "84",
+          "hold_ps": "22"
+        },
+        "SS": {
+          "setup_ps": "51",
+          "hold_ps": "18"
+        },
+        "FF": {
+          "setup_ps": "101",
+          "hold_ps": "-4"
+        }
+      },
+      "routing_drc": 0,
+      "missing": [],
+      "mismatch": [],
+      "violations": [
+        "FF.hold"
+      ],
+      "zero_margin": []
+    },
+    {
+      "run_id": "missing-corner",
+      "status": "INCOMPLETE",
+      "period_ps": "4950",
+      "declared_clock_mhz": "202.020202",
+      "corners": {
+        "TT": {
+          "setup_ps": "84",
+          "hold_ps": "22"
+        },
+        "SS": {
+          "setup_ps": "51",
+          "hold_ps": "18"
+        },
+        "FF": {}
+      },
+      "routing_drc": 0,
+      "missing": [
+        "corners.FF.setup",
+        "corners.FF.hold"
+      ],
+      "mismatch": [],
+      "violations": [],
+      "zero_margin": []
+    },
+    {
+      "run_id": "other-technology",
+      "status": "NOT_COMPARABLE",
+      "period_ps": "4900",
+      "declared_clock_mhz": "204.081633",
+      "corners": {
+        "TT": {
+          "setup_ps": "84",
+          "hold_ps": "22"
+        },
+        "SS": {
+          "setup_ps": "51",
+          "hold_ps": "18"
+        },
+        "FF": {
+          "setup_ps": "101",
+          "hold_ps": "9"
+        }
+      },
+      "routing_drc": 0,
+      "missing": [],
+      "mismatch": [
+        "context.technology"
+      ],
+      "violations": [],
+      "zero_margin": []
+    },
+    {
+      "run_id": "zero-hold",
+      "status": "REVIEW_ZERO_MARGIN",
+      "period_ps": "4850",
+      "declared_clock_mhz": "206.185567",
+      "corners": {
+        "TT": {
+          "setup_ps": "84",
+          "hold_ps": "22"
+        },
+        "SS": {
+          "setup_ps": "51",
+          "hold_ps": "18"
+        },
+        "FF": {
+          "setup_ps": "101",
+          "hold_ps": "0"
+        }
+      },
+      "routing_drc": 0,
+      "missing": [],
+      "mismatch": [],
+      "violations": [],
+      "zero_margin": [
+        "FF.hold"
+      ]
+    },
+    {
+      "run_id": "route-violation",
+      "status": "FAIL",
+      "period_ps": "4800",
+      "declared_clock_mhz": "208.333333",
+      "corners": {
+        "TT": {
+          "setup_ps": "84",
+          "hold_ps": "22"
+        },
+        "SS": {
+          "setup_ps": "51",
+          "hold_ps": "18"
+        },
+        "FF": {
+          "setup_ps": "101",
+          "hold_ps": "9"
+        }
+      },
+      "routing_drc": 1,
+      "missing": [],
+      "mismatch": [],
+      "violations": [
+        "routing_drc"
+      ],
+      "zero_margin": []
+    }
+  ],
+  "fastest_eligible_run_ids": [
+    "conservative"
+  ],
+  "result": "PASS",
+  "scope": "Declared local normalized evidence only; no signoff certification or measured silicon frequency."
+}

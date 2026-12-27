@@ -1,0 +1,175 @@
+{
+  "schema_version": 1,
+  "reference_context": {
+    "design_id": "synthetic-demo",
+    "technology": "example-cells",
+    "flow_stage": "post-route",
+    "constraints_id": "example-constraints-v1",
+    "toolchain_id": "example-tools-v1"
+  },
+  "required_corners": [
+    "TT",
+    "SS",
+    "FF"
+  ],
+  "runs": [
+    {
+      "context": {
+        "design_id": "synthetic-demo",
+        "technology": "example-cells",
+        "flow_stage": "post-route",
+        "constraints_id": "example-constraints-v1",
+        "toolchain_id": "example-tools-v1"
+      },
+      "units": "ns",
+      "routing_drc": 0,
+      "corners": {
+        "TT": {
+          "setup": 0.084,
+          "hold": 0.022
+        },
+        "SS": {
+          "setup": 0.051,
+          "hold": 0.018
+        },
+        "FF": {
+          "setup": 0.101,
+          "hold": 0.009
+        }
+      },
+      "run_id": "conservative",
+      "period": 5.2
+    },
+    {
+      "context": {
+        "design_id": "synthetic-demo",
+        "technology": "example-cells",
+        "flow_stage": "post-route",
+        "constraints_id": "example-constraints-v1",
+        "toolchain_id": "example-tools-v1"
+      },
+      "units": "ns",
+      "routing_drc": 0,
+      "corners": {
+        "TT": {
+          "setup": 0.084,
+          "hold": 0.022
+        },
+        "SS": {
+          "setup": 0.051,
+          "hold": 0.018
+        },
+        "FF": {
+          "setup": 0.101,
+          "hold": -0.004
+        }
+      },
+      "run_id": "hold-violation",
+      "period": 5.0
+    },
+    {
+      "context": {
+        "design_id": "synthetic-demo",
+        "technology": "example-cells",
+        "flow_stage": "post-route",
+        "constraints_id": "example-constraints-v1",
+        "toolchain_id": "example-tools-v1"
+      },
+      "units": "ns",
+      "routing_drc": 0,
+      "corners": {
+        "TT": {
+          "setup": 0.084,
+          "hold": 0.022
+        },
+        "SS": {
+          "setup": 0.051,
+          "hold": 0.018
+        }
+      },
+      "run_id": "missing-corner",
+      "period": 4.95
+    },
+    {
+      "context": {
+        "design_id": "synthetic-demo",
+        "technology": "different-example-cells",
+        "flow_stage": "post-route",
+        "constraints_id": "example-constraints-v1",
+        "toolchain_id": "example-tools-v1"
+      },
+      "units": "ns",
+      "routing_drc": 0,
+      "corners": {
+        "TT": {
+          "setup": 0.084,
+          "hold": 0.022
+        },
+        "SS": {
+          "setup": 0.051,
+          "hold": 0.018
+        },
+        "FF": {
+          "setup": 0.101,
+          "hold": 0.009
+        }
+      },
+      "run_id": "other-technology",
+      "period": 4.9
+    },
+    {
+      "context": {
+        "design_id": "synthetic-demo",
+        "technology": "example-cells",
+        "flow_stage": "post-route",
+        "constraints_id": "example-constraints-v1",
+        "toolchain_id": "example-tools-v1"
+      },
+      "units": "ns",
+      "routing_drc": 0,
+      "corners": {
+        "TT": {
+          "setup": 0.084,
+          "hold": 0.022
+        },
+        "SS": {
+          "setup": 0.051,
+          "hold": 0.018
+        },
+        "FF": {
+          "setup": 0.101,
+          "hold": 0
+        }
+      },
+      "run_id": "zero-hold",
+      "period": 4.85
+    },
+    {
+      "context": {
+        "design_id": "synthetic-demo",
+        "technology": "example-cells",
+        "flow_stage": "post-route",
+        "constraints_id": "example-constraints-v1",
+        "toolchain_id": "example-tools-v1"
+      },
+      "units": "ns",
+      "routing_drc": 1,
+      "corners": {
+        "TT": {
+          "setup": 0.084,
+          "hold": 0.022
+        },
+        "SS": {
+          "setup": 0.051,
+          "hold": 0.018
+        },
+        "FF": {
+          "setup": 0.101,
+          "hold": 0.009
+        }
+      },
+      "run_id": "route-violation",
+      "period": 4.8
+    }
+  ]
+}
